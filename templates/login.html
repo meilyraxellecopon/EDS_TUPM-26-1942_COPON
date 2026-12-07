@@ -1,0 +1,21 @@
+{% extends 'base_auth.html' %}
+{% block title %}Sign in{% endblock %}
+{% block auth %}
+<h1>Sign in</h1>
+<p class="lede">Open the evapotranspiration dashboard.</p>
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+        <label for="email">Email</label>
+        {{ form.email(autocomplete="email", placeholder="you@example.com") }}
+        {% for e in form.email.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="row">
+        <label for="password">Password</label>
+        {{ form.password(autocomplete="current-password") }}
+        {% for e in form.password.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="row">{{ form.submit(class="btn") }}</div>
+</form>
+<p class="alt">No account yet? <a href="{{ url_for('register') }}">Sign up</a></p>
+{% endblock %}

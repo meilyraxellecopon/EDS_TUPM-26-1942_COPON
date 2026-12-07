@@ -1,0 +1,30 @@
+{% extends 'base_auth.html' %}
+{% block title %}Sign up{% endblock %}
+{% block auth %}
+<h1>Plant your account</h1>
+<p class="lede">Register to view the evapotranspiration results.</p>
+<form method="POST" novalidate id="register-form">
+    {{ form.hidden_tag() }}
+    <div class="row">
+        <label for="email">Email</label>
+        {{ form.email(autocomplete="email", placeholder="you@example.com") }}
+        {% for e in form.email.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="row">
+        <label for="password">Password <small>(at least 8 characters)</small></label>
+        {{ form.password(autocomplete="new-password") }}
+        {% for e in form.password.errors %}<span class="err">{{ e }}</span>{% endfor %}
+        <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="gauge-fill"></div></div>
+        <small class="gauge-label" id="gauge-label" aria-live="polite">Water level: type a password to fill it</small>
+    </div>
+    <div class="row">
+        <label for="confirm">Confirm password</label>
+        {{ form.confirm(autocomplete="new-password") }}
+        {% for e in form.confirm.errors %}<span class="err">{{ e }}</span>{% endfor %}
+        <small class="gauge-label" id="match-label" aria-live="polite"></small>
+    </div>
+    <div class="row">{{ form.submit(class="btn") }}</div>
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}?v={{ asset_v }}"></script>{% endblock %}

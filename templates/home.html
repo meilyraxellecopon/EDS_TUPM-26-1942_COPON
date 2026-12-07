@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <p class="kicker">{{ cfg.TOPIC_ID }} · {{ cfg.PILLAR }}</p>
+    <h1>How much water does a crop field give back to the air each day?</h1>
+    <p class="lede">{{ cfg.PROJECT_TITLE }}. Reference evapotranspiration (ET₀) tells irrigation planners the daily water demand of a well-watered grass surface. This application calculates it from NASA POWER weather records, then lets you explore the statistics, graphs and animations.</p>
+    <p>
+        {% if current_user.is_authenticated %}
+            <a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a>
+        {% else %}
+            <a class="btn" href="{{ url_for('login') }}">Sign in</a>
+            <a class="btn ghost" href="{{ url_for('register') }}">Create account</a>
+        {% endif %}
+    </p>
+</section>
+<section class="grid3">
+    <article class="panel"><h2>Engineering problem</h2><p>Irrigation scheduling needs a daily estimate of crop water demand, but no evapotranspiration sensor exists in this dataset. ET₀ is therefore <em>derived</em> with the FAO-56 Penman-Monteith equation.</p></article>
+    <article class="panel"><h2>Dataset</h2><p>{{ cfg.DATASET.name }}, daily values at {{ cfg.DATASET.latitude }}°N, {{ cfg.DATASET.longitude }}°E. Approved subset: {{ cfg.FILTER.description }}</p></article>
+    <article class="panel"><h2>Purpose</h2><p>Compare dry-season and wet-season water demand, check which weather inputs drive ET₀, and present results with their limits.</p></article>
+</section>
+{% endblock %}

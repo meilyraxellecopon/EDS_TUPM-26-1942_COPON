@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<h1>About and methodology</h1>
+<section class="panel">
+    <h2>Dataset</h2>
+    <p>{{ cfg.DATASET.name }}, daily point data at {{ cfg.DATASET.latitude }}°N, {{ cfg.DATASET.longitude }}°E (elevation ≈ 107.6 m, MERRA-2). Variables: T2M, T2M_MAX, T2M_MIN, T2MDEW (°C), RH2M (%), WS2M (m/s at 2 m), ALLSKY_SFC_SW_DWN (MJ/m²/day), PRECTOTCORR (mm/day), PS (kPa). Time standard: LST. Source: <a href="{{ cfg.DATASET.url }}">NASA POWER</a>. {{ cfg.DATASET.license }}</p>
+    <p>These are reanalysis and satellite-derived estimates for a grid cell, <em>not</em> measurements from a farm weather station. The dataset contains no measured evapotranspiration.</p>
+</section>
+<section class="panel">
+    <h2>ET₀ calculation (derived estimate)</h2>
+    <p>FAO-56 Penman-Monteith (Allen et al., 1998), daily time step:</p>
+    <pre>ET0 = [0.408·Δ·(Rn − G) + γ·900/(T+273)·u2·(es − ea)] / [Δ + γ·(1 + 0.34·u2)]</pre>
+    <p>Assumptions: G = 0 for daily steps; albedo 0.23 (grass); es is the mean of e°(Tmax) and e°(Tmin); ea = e°(dew point); γ = 0.000665·PS (measured surface pressure); Rn = 0.77·Rs − Rnl using clear-sky radiation Rso = (0.75 + 2×10⁻⁵·z)·Ra; wind is already at 2 m. ET₀ is a <em>reference</em> value for a well-watered grass surface, not the water use of a particular crop.</p>
+</section>
+<section class="panel">
+    <h2>Processing stages</h2>
+    <ol>
+        <li><strong>Load</strong> – read the CSV and verify required columns.</li>
+        <li><strong>Standardize</strong> – numeric conversion, -999 → missing, build dates from YEAR+DOY.</li>
+        <li><strong>Filter</strong> – keep {{ cfg.FILTER.start }} to {{ cfg.FILTER.end }}.</li>
+        <li><strong>Clean</strong> – drop duplicate dates and incomplete rows (no imputation, to avoid inventing data); remove physically impossible values; flag outliers instead of deleting them.</li>
+        <li><strong>Analyze</strong> – ET₀, NumPy statistics, IQR rule (k = {{ cfg.IQR_K }}), Pearson and Spearman correlation, dry vs wet comparison.</li>
+        <li><strong>Visualize</strong> – 4 static PNG graphs and 2 Matplotlib HTML animations from the same data.</li>
+        <li><strong>Present</strong> – protected Flask views.  <strong>Export</strong> – cleaned CSV, tables, graphs, animations in <code>data/processed</code> and <code>outputs/</code>.</li>
+    </ol>
+</section>
+<section class="panel">
+    <h2>Limitations</h2>
+    <ul>
+        <li>ET₀ is computed from the same inputs it is correlated with, so correlations are partly structural.</li>
+        <li>Dry (Nov–Apr) and wet (May–Oct) seasons are a calendar convention for Philippine Type I climate, not derived from this data.</li>
+        <li>Grid-cell reanalysis values may differ from local conditions; no model is trained and no prediction is claimed.</li>
+        <li>Statistical outliers are not treated as faults or events.</li>
+    </ul>
+    <p class="muted">The same subset, definitions and results appear in the IEEE paper.</p>
+</section>
+{% endblock %}

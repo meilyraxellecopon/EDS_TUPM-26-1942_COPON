@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "topic_id": "AGR-01",
+    "title": "Daily Reference Evapotranspiration (FAO-56) at 15.71\u00b0N, 120.90\u00b0E",
+    "dataset": {
+      "name": "NASA POWER Daily Point Data (MERRA-2 / CERES SYN1deg)",
+      "url": "https://power.larc.nasa.gov/data-access-viewer/",
+      "license": "NASA POWER data are openly available; cite NASA POWER Project (LaRC) when used.",
+      "latitude": 15.71,
+      "longitude": 120.9,
+      "time_standard": "LST"
+    },
+    "source_file": "POWER_Point_Daily_20200101_20251231_015d71N_120d90E_LST.csv",
+    "latitude": 15.71,
+    "elevation_m": 107.63,
+    "filter": {
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "description": "Complete years 2021-2025 (inclusive), daily records only."
+    },
+    "groups": [
+      "Dry season (Nov-Apr)",
+      "Wet season (May-Oct)"
+    ],
+    "dry_months": [
+      11,
+      12,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ddof": 1,
+    "iqr_k": 1.5,
+    "generated_at": "2026-12-07 12:25:21",
+    "date_min": "2021-01-01",
+    "date_max": "2025-12-31",
+    "n_rows": 1826
+  },
+  "cleaning": {
+    "rows_in": 1826,
+    "duplicate_dates_removed": 0,
+    "rows_after_duplicates": 1826,
+    "missing_by_column": {
+      "T2M": 0,
+      "T2M_MAX": 0,
+      "T2M_MIN": 0,
+      "T2MDEW": 0,
+      "RH2M": 0,
+      "WS2M": 0,
+      "ALLSKY_SFC_SW_DWN": 0,
+      "PS": 0,
+      "PRECTOTCORR": 0
+    },
+    "incomplete_rows_removed": 0,
+    "rows_after_missing": 1826,
+    "invalid_removed_by_rule": {
+      "T2M_MAX below T2M_MIN": 0,
+      "RH2M outside 0-100 %": 0,
+      "WS2M negative": 0,
+      "Solar radiation negative": 0,
+      "Precipitation negative": 0,
+      "Surface pressure outside 80-110 kPa": 0
+    },
+    "invalid_rows_removed": 0,
+    "flagged_not_removed": {
+      "Dew point above air temperature by > 0.5 \u00b0C": 0
+    },
+    "rows_final": 1826,
+    "standardize": {
+      "conversion_failures": {
+        "YEAR": 0,
+        "DOY": 0,
+        "T2M": 0,
+        "T2M_MAX": 0,
+        "T2M_MIN": 0,
+        "T2MDEW": 0,
+        "RH2M": 0,
+        "WS2M": 0,
+        "ALLSKY_SFC_SW_DWN": 0,
+        "PRECTOTCORR": 0,
+        "PS": 0
+      },
+      "sentinel_values": {
+        "YEAR": 0,
+        "DOY": 0,
+        "T2M": 0,
+        "T2M_MAX": 0,
+        "T2M_MIN": 0,
+        "T2MDEW": 0,
+        "RH2M": 0,
+        "WS2M": 0,
+        "ALLSKY_SFC_SW_DWN": 0,
+        "PRECTOTCORR": 0,
+        "PS": 0
+      },
+      "bad_dates": 0
+    },
+    "invalid_et0_removed": 0,
+    "trace": [
+      [
+        "Raw records loaded",
+        2192
+      ],
+      [
+        "After standardize (valid dates)",
+        2192
+      ],
+      [
+        "After filter 2021-01-01 to 2025-12-31",
+        1826
+      ],
+      [
+        "After duplicate removal",
+        1826
+      ],
+      [
+        "After removing incomplete rows",
+        1826
+      ],
+      [
+        "Final analysed rows",
+        1826
+      ]
+    ]
+  },
+  "descriptive": {
+    "ET0": {
+      "count": 1826,
+      "mean": 4.164507783550525,
+      "median": 4.017101357717621,
+      "std": 1.2582762978624782,
+      "variance": 1.5832592417625038,
+      "min": 1.0443048629510605,
+      "max": 8.854422657981011,
+      "range": 7.810117795029951,
+      "q1": 3.3615873245098777,
+      "q3": 4.839182925762985,
+      "iqr": 1.4775956012531068,
+      "skewness": 0.5398807839587056,
+      "fence_low": 1.1451939226302175,
+      "fence_high": 7.055576327642645,
+      "outliers_low": 3,
+      "outliers_high": 42,
+      "outliers_total": 45
+    },
+    "ALLSKY_SFC_SW_DWN": {
+      "count": 1826,
+      "mean": 18.185410733844467,
+      "median": 18.759999999999998,
+      "std": 4.478730809818972,
+      "variance": 20.059029666821708,
+      "min": 1.72,
+      "max": 27.65,
+      "range": 25.93,
+      "q1": 15.79,
+      "q3": 21.245,
+      "iqr": 5.455000000000002,
+      "skewness": -0.8010284452992323,
+      "fence_low": 7.607499999999996,
+      "fence_high": 29.427500000000002,
+      "outliers_low": 54,
+      "outliers_high": 0,
+      "outliers_total": 54
+    },
+    "T2M": {
+      "count": 1826,
+      "mean": 27.0536582694414,
+      "median": 26.95,
+      "std": 1.768387728321135,
+      "variance": 3.1271951576767845,
+      "min": 20.7,
+      "max": 33.16,
+      "range": 12.459999999999997,
+      "q1": 26.1,
+      "q3": 27.89,
+      "iqr": 1.7899999999999991,
+      "skewness": 0.1867441804155411,
+      "fence_low": 23.415000000000003,
+      "fence_high": 30.575,
+      "outliers_low": 43,
+      "outliers_high": 71,
+      "outliers_total": 114
+    },
+    "RH2M": {
+      "count": 1826,
+      "mean": 81.35190032858708,
+      "median": 84.285,
+      "std": 9.262688372908906,
+      "variance": 85.79739589362183,
+      "min": 49.64,
+      "max": 95.22,
+      "range": 45.58,
+      "q1": 75.8125,
+      "q3": 88.1975,
+      "iqr": 12.385000000000005,
+      "skewness": -0.9399027967470653,
+      "fence_low": 57.23499999999999,
+      "fence_high": 106.775,
+      "outliers_low": 27,
+      "outliers_high": 0,
+      "outliers_total": 27
+    },
+    "WS2M": {
+      "count": 1826,
+      "mean": 1.6444194961664842,
+      "median": 1.51,
+      "std": 0.758092427467835,
+      "variance": 0.5747041285840747,
+      "min": 0.36,
+      "max": 7.79,
+      "range": 7.43,
+      "q1": 1.11,
+      "q3": 2.03,
+      "iqr": 0.9199999999999997,
+      "skewness": 1.623242160863416,
+      "fence_low": -0.26999999999999935,
+      "fence_high": 3.4099999999999993,
+      "outliers_low": 0,
+      "outliers_high": 43,
+      "outliers_total": 43
+    },
+    "VPD": {
+      "count": 1826,
+      "mean": 0.972689771315389,
+      "median": 0.7355772507666343,
+      "std": 0.599810423029281,
+      "variance": 0.35977254357456506,
+      "min": 0.1520796380072693,
+      "max": 3.354648914359118,
+      "range": 3.2025692763518485,
+      "q1": 0.5662298685810099,
+      "q3": 1.264273346361394,
+      "iqr": 0.6980434777803841,
+      "skewness": 1.316293404357654,
+      "fence_low": -0.4808353480895662,
+      "fence_high": 2.31133856303197,
+      "outliers_low": 0,
+      "outliers_high": 70,
+      "outliers_total": 70
+    }
+  },
+  "correlation": [
+    {
+      "variable": "ALLSKY_SFC_SW_DWN",
+      "pearson_r": 0.8943268953549828,
+      "spearman_rho": 0.9306808844750171
+    },
+    {
+      "variable": "T2M",
+      "pearson_r": 0.617996573075264,
+      "spearman_rho": 0.6102495911835879
+    },
+    {
+      "variable": "RH2M",
+      "pearson_r": -0.8661982719952671,
+      "spearman_rho": -0.8180994417766012
+    },
+    {
+      "variable": "WS2M",
+      "pearson_r": 0.08342364594318324,
+      "spearman_rho": 0.11240326242045334
+    },
+    {
+      "variable": "VPD",
+      "pearson_r": 0.8764532306501429,
+      "spearman_rho": 0.8285796120208307
+    }
+  ],
+  "groups": {
+    "group_a": {
+      "label": "Dry season (Nov-Apr)",
+      "count": 906,
+      "mean": 4.378280501294119,
+      "median": 4.050574800806202,
+      "std": 1.3151177264331966,
+      "variance": 1.72953463437882,
+      "min": 1.353203136155354,
+      "max": 8.523467639830722,
+      "range": 7.170264503675368,
+      "q1": 3.3684232344160914,
+      "q3": 5.374846123475706,
+      "iqr": 2.0064228890596145,
+      "skewness": 0.5724634417738207,
+      "fence_low": 0.35878890082666937,
+      "fence_high": 8.384480457065127,
+      "outliers_low": 0,
+      "outliers_high": 2,
+      "outliers_total": 2
+    },
+    "group_b": {
+      "label": "Wet season (May-Oct)",
+      "count": 920,
+      "mean": 3.953988128903029,
+      "median": 3.9935535032958622,
+      "std": 1.1625471729672432,
+      "variance": 1.3515159293741295,
+      "min": 1.0443048629510605,
+      "max": 8.854422657981011,
+      "range": 7.810117795029951,
+      "q1": 3.354854497128286,
+      "q3": 4.499268811612115,
+      "iqr": 1.144414314483829,
+      "skewness": 0.3914522219020751,
+      "fence_low": 1.6382330254025426,
+      "fence_high": 6.215890283337859,
+      "outliers_low": 24,
+      "outliers_high": 33,
+      "outliers_total": 57
+    },
+    "test": {
+      "mean_difference": 0.4242923723910903,
+      "welch_t": 7.300191711717508,
+      "cohens_d": 0.34200731553740704
+    }
+  },
+  "variables": {
+    "ET0": [
+      "Reference evapotranspiration ET0",
+      "mm/day"
+    ],
+    "ALLSKY_SFC_SW_DWN": [
+      "Incoming shortwave radiation Rs",
+      "MJ/m\u00b2/day"
+    ],
+    "T2M": [
+      "Mean air temperature",
+      "\u00b0C"
+    ],
+    "RH2M": [
+      "Relative humidity",
+      "%"
+    ],
+    "WS2M": [
+      "Wind speed at 2 m",
+      "m/s"
+    ],
+    "VPD": [
+      "Vapour pressure deficit (es-ea)",
+      "kPa"
+    ]
+  },
+  "interpretation": {
+    "descriptive": "Over 1826 valid days the typical derived ET0 is 4.02 mm/day (mean 4.16, SD 1.26 mm/day, variance 1.58 (mm/day)\u00b2). The mean is 0.15 mm/day above the median, so a few high-demand days pull the average up. Solar radiation averages 18.19 MJ/m\u00b2/day.",
+    "distribution": "ET0 skewness is 0.54, i.e. right-skewed (long tail of high-ET0 days). The IQR is 1.48 mm/day and the full range is 7.81 mm/day (1.04 to 8.85).",
+    "outliers": "The 1.5\u00d7IQR rule flags 45 ET0 days (3 low, 42 high; fences 1.15 to 7.06 mm/day). They are retained: low values are consistent with overcast or rainy days and high values with clear, dry, windy days. A flag is not evidence of a sensor fault.",
+    "correlation": "ET0 is most strongly associated with ALLSKY_SFC_SW_DWN (Pearson r = 0.89, Spearman \u03c1 = 0.93). ET0 is calculated from these same weather inputs, so these coefficients describe how the FAO-56 formula responds to each input in this sample, not an independent physical test. Correlation does not establish causation.",
+    "groups": "Dry season (Nov-Apr) (n=906) has mean ET0 4.38 mm/day versus 3.95 mm/day for Wet season (May-Oct) (n=920): a difference of 0.42 mm/day (Cohen's d = 0.34, Welch t = 7.30). This describes the observed sample only; season labels are a calendar assumption."
+  },
+  "animations": {
+    "anim1": {
+      "frames": 87,
+      "frame_variable": "cumulative observed days (step 21 d)"
+    },
+    "anim2": {
+      "frames": 12,
+      "frame_variable": "calendar month (Jan-Dec, all years pooled)"
+    }
+  },
+  "timing": {
+    "1 Load": 0.028,
+    "2 Standardize": 0.014,
+    "3 Filter": 0.002,
+    "4 Clean": 0.005,
+    "5 Analyze": 0.013,
+    "6 Visualize": 11.596,
+    "8 Export": 0.025,
+    "total_s": 11.682,
+    "scope": "Stages 1-6 and 8 on 2192 raw rows (1826 analysed); wall-clock on the machine that ran this analysis; excludes web rendering."
+  }
+}

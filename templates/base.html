@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ET₀ Field Monitor{% endblock %} · {{ cfg.TOPIC_ID }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ asset_v }}">
+</head>
+<body class="{% block body_class %}app{% endblock %}">
+{% block shell %}
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP logo" width="40" height="40">
+            <span><strong>ET₀ Field Monitor</strong><small>{{ cfg.TOPIC_ID }} · Evapotranspiration Rates</small></span>
+        </a>
+        <nav aria-label="Main">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('methodology') }}">Methodology</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('data_view') }}">Data</a>
+                <form method="POST" action="{{ url_for('logout') }}" class="inline">
+                    {{ action_form.hidden_tag() }}
+                    <button type="submit" class="linklike">Sign out</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">Sign in</a>
+                <a class="pill" href="{{ url_for('register') }}">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in messages %}
+                <p class="flash {{ cat if cat in ('success','error') else 'info' }}" role="status">{{ msg }}</p>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="foot">TUP Manila · Computer Programming 1 Final Project · Data: NASA POWER (MERRA-2, CERES)</footer>
+{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

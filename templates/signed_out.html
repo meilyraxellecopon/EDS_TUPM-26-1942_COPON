@@ -1,0 +1,8 @@
+{% extends 'base_auth.html' %}
+{% block title %}Signed out{% endblock %}
+{% block auth %}
+<div class="bye" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+<h1>You are signed out</h1>
+<p class="lede">Your session has ended. Protected pages now require you to sign in again.</p>
+<a class="btn center" href="{{ url_for('login') }}">Back to Sign in</a>
+{% endblock %}

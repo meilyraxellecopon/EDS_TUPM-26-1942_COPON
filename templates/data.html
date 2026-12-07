@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Data view{% endblock %}
+{% macro n(v, d=2) %}{% if v is none %}n/a{% else %}{{ '%.*f'|format(d, v) }}{% endif %}{% endmacro %}
+{% block content %}
+<h1>Dataset and cleaning</h1>
+{% if not results %}
+<section class="panel"><p>No results yet. Go to the <a href="{{ url_for('dashboard') }}">dashboard</a> and press <em>Run analysis</em>.</p></section>
+{% else %}
+{% set c = results.cleaning %}
+<section class="panel">
+    <h2>Approved unique filter</h2>
+    <p>{{ results.meta.filter.description }} Applied in stage 3 (after dates are built, before cleaning). Retained dates: {{ results.meta.date_min }} to {{ results.meta.date_max }}.</p>
+    <p class="muted">Comparison groups: {{ results.meta.groups|join(' vs ') }}.</p>
+</section>
+<section class="panel">
+    <h2>Row-count trace</h2>
+    <div class="scroll"><table><thead><tr><th>Step</th><th>Rows</th></tr></thead>
+    <tbody>{% for step, rows in c.trace %}<tr><td>{{ step }}</td><td>{{ rows }}</td></tr>{% endfor %}</tbody></table></div>
+    <h2>Cleaning summary</h2>
+    <ul>
+        <li>Duplicate dates removed: <strong>{{ c.duplicate_dates_removed }}</strong></li>
+        <li>Rows removed for missing inputs (listwise, no imputation): <strong>{{ c.incomplete_rows_removed }}</strong></li>
+        <li>Invalid (physically impossible) rows removed: <strong>{{ c.invalid_rows_removed }}</strong>; invalid ET₀ removed: <strong>{{ c.invalid_et0_removed }}</strong></li>
+        <li>-999 sentinel values converted to missing: <strong>{{ c.standardize.sentinel_values.values()|sum }}</strong>; numeric conversion failures: <strong>{{ c.standardize.conversion_failures.values()|sum }}</strong>; invalid dates: <strong>{{ c.standardize.bad_dates }}</strong></li>
+        <li>Flagged but kept: {% for k, v in c.flagged_not_removed.items() %}{{ k }} = {{ v }}{% endfor %}</li>
+        <li>Final analysed rows: <strong>{{ c.rows_final }}</strong></li>
+    </ul>
+    <p class="muted">The original CSV is never modified. IQR outliers are flagged in the cleaned file (<code>ET0_outlier_iqr</code>) and kept.</p>
+</section>
+<section class="panel">
+    <h2>Cleaned-data preview (first 25 rows)</h2>
+    {% if preview %}
+    <div class="scroll"><table><thead><tr>{% for col in cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in preview %}<tr>{% for col in cols %}<td>{{ r[col] }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>The cleaned file is not available. Run the analysis again.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

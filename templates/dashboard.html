@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% macro n(v, d=2) %}{% if v is none %}n/a{% else %}{{ '%.*f'|format(d, v) }}{% endif %}{% endmacro %}
+{% block content %}
+<h1>Research dashboard</h1>
+<section class="panel run">
+    <div>
+        <p><strong>{{ cfg.TOPIC_ID }}</strong> · {{ cfg.PROJECT_TITLE }}</p>
+        {% if results %}
+        <p class="muted">Source: {{ results.meta.source_file }} · Subset: {{ results.meta.filter.start }} to {{ results.meta.filter.end }} · Observations analysed: <strong>{{ results.meta.n_rows }}</strong> days · Last run: {{ results.meta.generated_at }}</p>
+        {% else %}
+        <p class="muted">No results yet. Press <em>Run analysis</em> to generate them from the dataset.</p>
+        {% endif %}
+    </div>
+    <form method="POST" action="{{ url_for('run_analysis') }}">
+        {{ action_form.hidden_tag() }}
+        <button class="btn" type="submit">Run analysis</button>
+    </form>
+</section>
+
+{% if results %}
+{% set et = results.descriptive.ET0 %}
+<section class="cards">
+    <div class="card"><b>{{ n(et.mean) }}</b><span>mean ET₀ (mm/day)</span></div>
+    <div class="card"><b>{{ n(et.median) }}</b><span>median ET₀ (mm/day)</span></div>
+    <div class="card"><b>{{ n(et.std) }}</b><span>std. deviation (mm/day, sample)</span></div>
+    <div class="card"><b>{{ et.outliers_total }}</b><span>IQR-flagged days</span></div>
+    <div class="card"><b>{{ results.meta.n_rows }}</b><span>days analysed</span></div>
+</section>
+
+<section class="panel">
+    <h2>Descriptive statistics</h2>
+    <p class="muted">Variance and standard deviation are <em>sample</em> statistics (ddof = {{ results.meta.ddof }}); skewness is the moment coefficient g₁. Variance is in squared units.</p>
+    <div class="scroll"><table>
+        <thead><tr><th>Variable</th><th>Unit</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th><th>Skew</th><th>IQR</th><th>Range</th><th>IQR outliers</th></tr></thead>
+        <tbody>
+        {% for key, meta in results.variables.items() %}{% set d = results.descriptive[key] %}
+            <tr><td>{{ meta[0] }}</td><td>{{ meta[1] }}</td><td>{{ d.count }}</td><td>{{ n(d.mean) }}</td><td>{{ n(d.median) }}</td><td>{{ n(d.std) }}</td><td>{{ n(d.variance) }}</td><td>{{ n(d.skewness) }}</td><td>{{ n(d.iqr) }}</td><td>{{ n(d.range) }}</td><td>{{ d.outliers_total }}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    <p class="finding">{{ results.interpretation.descriptive }}</p>
+    <p class="finding">{{ results.interpretation.distribution }}</p>
+    <p class="finding">{{ results.interpretation.outliers }}</p>
+</section>
+
+<section class="panel">
+    <h2>Correlation with ET₀</h2>
+    <div class="scroll"><table>
+        <thead><tr><th>Variable</th><th>Pearson r</th><th>Spearman ρ</th></tr></thead>
+        <tbody>{% for c in results.correlation %}
+            <tr><td>{{ results.variables[c.variable][0] }}</td><td>{{ n(c.pearson_r) }}</td><td>{{ n(c.spearman_rho) }}</td></tr>
+        {% endfor %}</tbody>
+    </table></div>
+    <p class="finding">{{ results.interpretation.correlation }}</p>
+</section>
+
+<section class="panel">
+    <h2>Group comparison</h2>
+    {% set a = results.groups.group_a %}{% set b = results.groups.group_b %}
+    <div class="scroll"><table>
+        <thead><tr><th>Group</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th></tr></thead>
+        <tbody>
+            <tr><td>{{ a.label }}</td><td>{{ a.count }}</td><td>{{ n(a.mean) }}</td><td>{{ n(a.median) }}</td><td>{{ n(a.std) }}</td><td>{{ n(a.variance) }}</td></tr>
+            <tr><td>{{ b.label }}</td><td>{{ b.count }}</td><td>{{ n(b.mean) }}</td><td>{{ n(b.median) }}</td><td>{{ n(b.std) }}</td><td>{{ n(b.variance) }}</td></tr>
+        </tbody>
+    </table></div>
+    <p class="muted">ET₀ in mm/day. Difference of means = {{ n(results.groups.test.mean_difference) }}; Welch t = {{ n(results.groups.test.welch_t) }}; Cohen's d = {{ n(results.groups.test.cohens_d) }}.</p>
+    <p class="finding">{{ results.interpretation.groups }}</p>
+</section>
+
+<section class="panel">
+    <h2>Static graphs</h2>
+    <div class="figs">
+        <figure><img src="{{ url_for('output_graph', filename='fig1_et0_histogram.png') }}" alt="Histogram of daily ET0">
+            <figcaption><strong>Fig. 1 – Distribution.</strong> How is daily ET₀ spread, and do mean and median differ? Unit: mm/day, n = {{ results.meta.n_rows }}.</figcaption></figure>
+        <figure><img src="{{ url_for('output_graph', filename='fig2_season_boxplot.png') }}" alt="Boxplot of ET0 by season">
+            <figcaption><strong>Fig. 2 – Season comparison.</strong> Does dry-season water demand differ from wet-season demand? Groups: {{ results.meta.groups|join(' vs ') }}.</figcaption></figure>
+        <figure><img src="{{ url_for('output_graph', filename='fig3_correlation_heatmap.png') }}" alt="Correlation heatmap">
+            <figcaption><strong>Fig. 3 – Correlation heatmap.</strong> Which weather inputs move with ET₀? Pearson r, all analysed days.</figcaption></figure>
+        <figure><img src="{{ url_for('output_graph', filename='fig4_monthly_cycle.png') }}" alt="Monthly ET0 cycle">
+            <figcaption><strong>Fig. 4 – Seasonal cycle.</strong> Monthly mean ET₀ with interquartile band, years pooled.</figcaption></figure>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Data animations</h2>
+    <p class="muted">Use the ▶ / ❚❚ controls under each animation to play and pause.</p>
+    <h3>Animation 1 – Daily ET₀ time-series reveal</h3>
+    <iframe title="ET0 time-series animation" src="{{ url_for('output_animation', filename='anim1_timeseries_reveal.html') }}" height="470" loading="lazy"></iframe>
+    <p class="finding">Frame variable: {{ results.animations.anim1.frame_variable }}; {{ results.animations.anim1.frames }} frames. Each frame adds three more weeks of observed days (dates in LST, ET₀ in mm/day, y-axis fixed). It shows the repeating annual rise and fall of water demand and the 7-day mean smoothing day-to-day weather noise.</p>
+    <h3>Animation 2 – ET₀ vs solar radiation by calendar month</h3>
+    <iframe title="ET0 versus radiation by month" src="{{ url_for('output_animation', filename='anim2_monthly_scatter.html') }}" height="560" loading="lazy"></iframe>
+    <p class="finding">Frame variable: {{ results.animations.anim2.frame_variable }}; {{ results.animations.anim2.frames }} frames (cross-sectional, not chronological). Grey points are all days; orange points are the selected month. Axes are fixed so months can be compared directly: it shows how the radiation–ET₀ relationship and typical demand shift through the year.</p>
+</section>
+
+<section class="panel">
+    <h2>Downloads</h2>
+    <p><a href="{{ url_for('output_cleaned') }}">cleaned-data.csv</a> ·
+       <a href="{{ url_for('output_table', filename='descriptive_stats.csv') }}">descriptive_stats.csv</a> ·
+       <a href="{{ url_for('output_table', filename='correlation.csv') }}">correlation.csv</a> ·
+       <a href="{{ url_for('output_table', filename='group_comparison.csv') }}">group_comparison.csv</a> ·
+       <a href="{{ url_for('output_table', filename='cleaning_summary.csv') }}">cleaning_summary.csv</a></p>
+</section>
+{% endif %}
+{% endblock %}

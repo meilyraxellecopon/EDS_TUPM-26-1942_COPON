@@ -1,0 +1,12 @@
+# Direct dependencies. Pin to the versions you tested with: run `pip freeze` in your venv
+# and replace these lower bounds with the exact versions before submitting.
+Flask>=3.0
+Flask-Login>=0.6.3
+Flask-SQLAlchemy>=3.1
+Flask-WTF>=1.2
+WTForms>=3.1
+email-validator>=2.1
+Werkzeug>=3.0
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8

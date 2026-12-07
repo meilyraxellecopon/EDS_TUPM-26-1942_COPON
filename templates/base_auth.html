@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block body_class %}scene{% endblock %}
+{% block shell %}
+<div class="sky" aria-hidden="true">
+    <div class="sun"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="vapor">{% for n in range(14) %}<span style="--i:{{ n }}"></span>{% endfor %}</div>
+    <div class="field">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path d="M0 90 C 300 20 600 160 900 80 S 1300 40 1440 100 V220 H0Z"/></svg>
+        <div class="sprouts">{% for n in range(9) %}<b style="--i:{{ n }}"></b>{% endfor %}</div>
+    </div>
+</div>
+<main class="auth-wrap">
+    <section class="auth-card">
+        <a class="auth-brand" href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP logo" width="48" height="48">
+            <span>ET₀ Field Monitor<small>{{ cfg.TOPIC_ID }}</small></span>
+        </a>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in messages %}
+                <p class="flash {{ cat if cat in ('success','error') else 'info' }}" role="status">{{ msg }}</p>
+            {% endfor %}
+        {% endwith %}
+        {% block auth %}{% endblock %}
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,7 @@
+step,rows
+Raw records loaded,2192
+After standardize (valid dates),2192
+After filter 2021-01-01 to 2025-12-31,1826
+After duplicate removal,1826
+After removing incomplete rows,1826
+Final analysed rows,1826
